@@ -241,7 +241,8 @@ static void nameinfo_callback(void *arg, int status, int timeouts,
       domain = ares_memmem((const unsigned char *)buf, ares_strlen(buf),
                            (const unsigned char *)".", 1);
       if (domain != NULL) {
-        ares_str_casestrip_suffix(host->h_name, (const char *)domain);
+        /* Cygwin declares h_name as const char*; the name is c-ares' own buffer */
+        ares_str_casestrip_suffix((char *)host->h_name, (const char *)domain);
       }
     }
 #endif
