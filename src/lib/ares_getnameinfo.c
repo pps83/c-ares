@@ -235,7 +235,8 @@ static void nameinfo_callback(void *arg, int status, int timeouts,
       buf[sizeof(buf) - 1] = '\0';
       if ((domain = strchr(buf, '.')) != NULL &&
           ares_str_caseendswith(host->h_name, domain)) {
-        host->h_name[ares_strlen(host->h_name) - ares_strlen(domain)] = 0;
+        /* Cygwin declares h_name as const char*; the name is c-ares' own buffer */
+        ((char *)host->h_name)[ares_strlen(host->h_name) - ares_strlen(domain)] = 0;
       }
     }
 #endif
